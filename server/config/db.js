@@ -1,30 +1,32 @@
-// import mongoose from 'mongoose'
-
-// const connectDB = async ()=>{
-//     try{
-// const conn =  await mongoose.connect(process.env.MONGO_URL);
-// console.log(`Succesfully connected to MongoDB ${conn.connection.host}`);
-//     }
-//     catch(error){
-
-//         console.log(`Error in MongoDB ${error}`)
-//     }
-// }
-
-// export default connectDB
-import mongoose from "mongoose";
+import mongoose from 'mongoose'
 
 const connectDB = async () => {
-  try {
-    console.log("Trying to connect to Mongo...");
+    try {
+        console.log("Connecting to:", process.env.MONGO_URL);
+        const conn = await mongoose.connect(process.env.MONGO_URL, {
+            serverSelectionTimeoutMS: 5000,
+        });
+        console.log(`Successfully connected to MongoDB ${conn.connection.host}`);
+    } catch(error) {
+        console.log(`Error in MongoDB ${error}`);
+        process.exit(1); // force exit so error shows clearly
+    }
+}
 
-    const conn = await mongoose.connect(process.env.MONGO_URL);
+export default connectDB
+// import mongoose from "mongoose";
 
-    console.log("Mongo Connected:", conn.connection.host);
-  } catch (error) {
-    console.log("Mongo connection error:");
-    console.log(error);
-  }
-};
+// const connectDB = async () => {
+//   try {
+//     console.log("Trying to connect to Mongo...");
 
-export default connectDB;
+//     const conn = await mongoose.connect(process.env.MONGO_URL);
+
+//     console.log("Mongo Connected:", conn.connection.host);
+//   } catch (error) {
+//     console.log("Mongo connection error:");
+//     console.log(error);
+//   }
+// };
+
+// export default connectDB;

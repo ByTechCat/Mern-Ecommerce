@@ -1,7 +1,8 @@
 import React from 'react'
 import Footer from './Footer'
 import Navbar from './Navbar'
-import { ToastContainer} from 'react-toastify';
+// import { ToastContainer} from 'react-toastify';
+import  { Toaster } from 'react-hot-toast';
 
 const Layout = ({children}) => {
   return (
@@ -11,7 +12,8 @@ const Layout = ({children}) => {
   <Navbar />
 
 <main >
-  <ToastContainer />
+  {/* <ToastContainer /> */}
+  <Toaster />
     {children}
 </main>
  <Footer />

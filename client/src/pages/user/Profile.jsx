@@ -1,0 +1,35 @@
+import React from "react";
+import UserMenu from "../../components/Layout/UserMenu";
+import Layout from "./../../components/Layout/Layout";
+
+const Profile = () => {
+  return (
+    <Layout title={"Your Profile"}>
+      <div className="max-w-6xl mx-auto p-4">
+
+        <div className="flex flex-col md:flex-row gap-8">
+
+          {/* Sidebar */}
+          <div className="w-fit">
+            <UserMenu />
+          </div>
+
+          {/* Profile Content */}
+          <div className="flex-1 bg-rose-50 border border-rose-100 rounded-2xl p-6 shadow-sm">
+
+            <h1 className="text-2xl font-semibold text-rose-500 mb-4">
+              Your Profile
+            </h1>
+
+          
+
+          </div>
+
+        </div>
+
+      </div>
+    </Layout>
+  );
+};
+
+export default Profile;

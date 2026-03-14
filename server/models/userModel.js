@@ -23,6 +23,10 @@ address:{
     type: String,
     required: true,
 },
+answer:{
+    type: String,
+    required: true,
+},
 role:{
     type: Number,
     default: 0  //when 0 -> user else when 1->admin

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
-import {toast} from "react-toastify"
+// import {toast} from "react-toastify"
+import {toast} from "react-hot-toast"
 import Layout from "../../components/Layout/Layout"
 import axios from "axios"
 import {useNavigate} from "react-router-dom"
@@ -10,6 +11,7 @@ const Register = () => {
     password: "",
     phone: "",
     address: "",
+    answer: "",
   });
   const navigate = useNavigate()
 
@@ -25,6 +27,7 @@ const handleSubmit = async (e) => {
       `${import.meta.env.VITE_API}/api/v1/auth/register`,
       form
     );
+    console.log(import.meta.env.VITE_API);
 if(res.data.success){
     toast.success(res.data.message)
     navigate("/login");
@@ -73,6 +76,7 @@ if(res.data.success){
             <input
               type="password"
               name="password"
+                autoComplete="new-password"
               placeholder="Password"
               value={form.password}
               onChange={handleChange}
@@ -83,6 +87,7 @@ if(res.data.success){
             <input
               type="tel"
               name="phone"
+               pattern="[0-9]{11}"
               placeholder="Phone Number"
               value={form.phone}
               onChange={handleChange}  required
@@ -96,10 +101,18 @@ if(res.data.success){
               onChange={handleChange} required
               className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:border-rose-400"
             />
-
+            <input
+  type="text"
+  name="answer"
+  placeholder="What is your favorite sport?"
+  value={form.answer}
+  onChange={handleChange}
+  className="w-full border border-gray-300 rounded-md px-4 py-2 focus:outline-none focus:border-rose-400"
+  required
+/>
             <button
               type="submit"
-              className="w-full bg-rose-400 hover:bg-rose-500 text-white py-2 rounded-md transition"
+              className="w-full bg-rose-400 hover:bg-rose-500 text-white py-2 rounded-md transition cursor-pointer"
             >
               Register
             </button>
